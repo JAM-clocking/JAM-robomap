@@ -1,5 +1,5 @@
 // JAM-robomap offline cache. Bump VERSION to force everyone to refresh.
-const VERSION='v1',CACHE='jam-robomap-'+VERSION;
+const VERSION='v13',CACHE='jam-robomap-'+VERSION;
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('jam-robomap-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
